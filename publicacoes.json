@@ -1,0 +1,47 @@
+[
+  {
+    "plat": "TerraME", "tipo": "Capítulo de conferência", "ano": 2011,
+    "titulo": "Development of a Didactic Model of the Hydrologic Cycle Using the TerraME Graphical Interface for Modeling and Simulation",
+    "autores": "Tiago Lima, Sergio Faria, Tiago Carneiro",
+    "veiculo": "ICCSA 2011 · Lecture Notes in Computer Science, vol. 6785, Springer",
+    "link": "https://link.springer.com/chapter/10.1007/978-3-642-21898-9_7",
+    "doi": "https://doi.org/10.1007/978-3-642-21898-9_7",
+    "status": "aprovado"
+  },
+  {
+    "plat": "TerraME", "tipo": "Dissertação de mestrado", "ano": 2010,
+    "titulo": "TerraME GIMS – Uma interface gráfica para a descrição de modelos ambientais para a plataforma TerraME",
+    "autores": "Tiago Franca Melo de Lima (orient.: Sergio Donizete Faria; coorient.: Tiago Garcia de Senna Carneiro)",
+    "veiculo": "UFMG · Pós-Graduação em Análise e Modelagem de Sistemas Ambientais",
+    "link": "https://repositorio.ufmg.br/items/2c5a56b8-ee99-4f1f-92de-87a3a12b2412",
+    "doi": "",
+    "status": "aprovado"
+  },
+  {
+    "plat": "TerraME", "tipo": "Artigo em periódico", "ano": 2013,
+    "titulo": "An extensible toolbox for modeling nature–society interactions",
+    "autores": "Tiago Carneiro, Pedro Andrade, Gilberto Camara, Miguel Monteiro, Rodrigo Pereira",
+    "veiculo": "Environmental Modelling & Software, vol. 46, p. 104–117",
+    "link": "https://doi.org/10.1016/j.envsoft.2013.03.002",
+    "doi": "https://doi.org/10.1016/j.envsoft.2013.03.002",
+    "status": "aprovado"
+  },
+  {
+    "plat": "TerraME", "tipo": "Artigo em periódico", "ano": 2013,
+    "titulo": "An Extensible Real-time Visualization Pipeline for Dynamic Spatial Modelling",
+    "autores": "Antônio José C. Rodrigues, Tiago G. S. Carneiro, Pedro R. Andrade",
+    "veiculo": "Journal of Information and Data Management, vol. 4, n. 2",
+    "link": "https://journals-sol.sbc.org.br/index.php/jidm/article/view/1488",
+    "doi": "",
+    "status": "aprovado"
+  },
+  {
+    "plat": "TerraME", "tipo": "Artigo em evento", "ano": 2012,
+    "titulo": "TerraME Observer: extensible real-time visualizations of dynamic spatial models",
+    "autores": "A. J. C. Rodrigues, T. G. S. Carneiro, P. R. Andrade",
+    "veiculo": "XIII Simpósio Brasileiro de Geoinformática (GeoInfo), Campos do Jordão",
+    "link": "https://www.ccst.inpe.br/?p=25398",
+    "doi": "",
+    "status": "aprovado"
+  }
+]
