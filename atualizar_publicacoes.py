@@ -9,6 +9,7 @@ Fluxo de curadoria (edite o campo "status" no JSON):
   rejeitado -> nunca mais volta a ser sugerido (falso positivo)
 """
 import json
+import os
 import re
 import time
 import unicodedata
@@ -18,9 +19,11 @@ from datetime import date
 from pathlib import Path
 
 ARQ = Path(__file__).with_name("publicacoes.json")
-EMAIL = "contato@terralab.ufop.br"  # identifica você no "polite pool" do OpenAlex
+EMAIL = "contato@terralab.ufop.br"  # só vai no User-Agent, para identificar o robô
+CHAVE = os.environ.get("OPENALEX_API_KEY", "")  # chave gratuita do OpenAlex (segredo do GitHub)
 API = "https://api.openalex.org/works"
 BUSCAS = {"TerraME": "terrame", "TerraPlanner": "terraplanner"}
+MAX_PAGINAS = 5  # 5 x 100 = até 500 resultados por termo, já ordenados por relevância
 
 TIPOS = {
     "article": "Artigo em periódico",
@@ -58,11 +61,15 @@ def get_json(url, tentativas=3):
 def buscar(termo):
     """Percorre todas as páginas de resultados (paginação por cursor)."""
     cursor = "*"
-    while cursor:
+    for pagina in range(1, MAX_PAGINAS + 1):
+        if not cursor:
+            break
         qs = urllib.parse.urlencode({
-            "search": termo, "per-page": 100, "cursor": cursor, "mailto": EMAIL,
+            "search": termo, "per-page": 100, "cursor": cursor, "api_key": CHAVE,
         })
         d = get_json(f"{API}?{qs}")
+        total = d.get("meta", {}).get("count", "?")
+        print(f"  '{termo}': página {pagina} (total no OpenAlex: {total})", flush=True)
         yield from d.get("results", [])
         cursor = d.get("meta", {}).get("next_cursor")
 
@@ -114,6 +121,8 @@ def montar(w, plat):
 
 
 def main():
+    if not CHAVE:
+        raise SystemExit("Falta a variável OPENALEX_API_KEY (veja o segredo do GitHub).")
     lista = json.loads(ARQ.read_text(encoding="utf-8")) if ARQ.exists() else []
     vistos = set()
     for t in lista:  # inclui os rejeitados, para não voltarem
@@ -123,6 +132,7 @@ def main():
 
     novos = []
     for plat, termo in BUSCAS.items():
+        print(f"Buscando {plat}...", flush=True)
         for w in buscar(termo):
             if not w.get("title"):
                 continue
