@@ -4174,5 +4174,83 @@
     "citacao": "TORRES, R. M.. Uncertainty and adaptability, science and consciousness, in ophthalmology and in the experimental. Oftalmología clínica y experimental., vol. 16, p. e317–e319, 2023. DOI: https://doi.org/10.70313/2718.7446.v16.n04.254.",
     "status": "aprovado",
     "encontrado_em": "2026-12-04"
+  },
+  {
+    "plat": "TerraME",
+    "tipo": "Artigo em periódico",
+    "ano": 2026,
+    "titulo": "DisSModel: A Python Framework for Spatially Explicit Dynamic Modeling",
+    "autores": "Sérgio Souza Costa, Nerval de Jesus Santos Junior, Felipe Martins Sousa, Denílson da Silva Bezerra",
+    "veiculo": "The Journal of Open Source Software, vol. 11, p. 10827–10827",
+    "link": "https://doi.org/10.21105/joss.10827",
+    "doi": "https://doi.org/10.21105/joss.10827",
+    "citacao": "COSTA, S. S. et al.. DisSModel: A Python Framework for Spatially Explicit Dynamic Modeling. The Journal of Open Source Software, vol. 11, p. 10827–10827, 2026. DOI: https://doi.org/10.21105/joss.10827.",
+    "status": "pendente",
+    "encontrado_em": "2026-12-07"
+  },
+  {
+    "plat": "TerraME",
+    "tipo": "Dissertação / tese",
+    "ano": 2019,
+    "titulo": "Padrões e determinantes do uso e cobertura da terra e doenças transmitidas por vetores na região metropolitana de Santarém - PA",
+    "autores": "Jéssica Ariana de Jesus Corrêa",
+    "veiculo": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+    "link": "https://repositorio.ufopa.edu.br/jspui/handle/123456789/80",
+    "doi": "",
+    "citacao": "CORRÊA, J. A. D. J.. Padrões e determinantes do uso e cobertura da terra e doenças transmitidas por vetores na região metropolitana de Santarém - PA. LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas), 2019.",
+    "status": "pendente",
+    "encontrado_em": "2026-12-07"
+  },
+  {
+    "plat": "TerraME",
+    "tipo": "Dissertação / tese",
+    "ano": 2019,
+    "titulo": "Adhesion factor and reduction methods for subsea cable ploughing in clay: An experimental study",
+    "autores": "Erik Hoogeveen",
+    "veiculo": "Research Repository (Delft University of Technology)",
+    "link": "https://resolver.tudelft.nl/2be5eac2-d675-4ee3-8c27-1a8f2487ed6e",
+    "doi": "",
+    "citacao": "HOOGEVEEN, E.. Adhesion factor and reduction methods for subsea cable ploughing in clay: An experimental study. Research Repository (Delft University of Technology), 2019.",
+    "status": "pendente",
+    "encontrado_em": "2026-12-07"
+  },
+  {
+    "plat": "TerraME",
+    "tipo": "Outro",
+    "ano": 2026,
+    "titulo": "Discrete Event Simulation Modeling and Optimization using the Open-Source Framework JaamSim and OSIRES: Study case for the Resource Planning Problem in a StellWork Plant",
+    "autores": "Wilson Trigueiro de Sousa, Robson Bruno Dutra Pereira, Luis Arthur de Assis Moraes, Rodrigo Sampaio Lopes, Leandro Reis Muniz, Allexandre Fortes et al.",
+    "veiculo": "Anais do Simpósio Brasileiro de Pesquisa Operacional, vol. Vol 58, 2026",
+    "link": "https://doi.org/10.59254/sbpo-2026-232255",
+    "doi": "https://doi.org/10.59254/sbpo-2026-232255",
+    "citacao": "SOUSA, W. T. D. et al.. Discrete Event Simulation Modeling and Optimization using the Open-Source Framework JaamSim and OSIRES: Study case for the Resource Planning Problem in a StellWork Plant. Anais do Simpósio Brasileiro de Pesquisa Operacional, vol. Vol 58, 2026, 2026. DOI: https://doi.org/10.59254/sbpo-2026-232255.",
+    "status": "pendente",
+    "encontrado_em": "2026-12-07"
+  },
+  {
+    "plat": "TerraME",
+    "tipo": "Artigo em periódico",
+    "ano": 2021,
+    "titulo": "Energy-aware trajectory planning for planetary rovers",
+    "autores": "Go Sakayori, Genya Ishigami",
+    "veiculo": "Advanced Robotics, vol. 35, p. 1302–1316",
+    "link": "https://doi.org/10.1080/01691864.2021.1959396",
+    "doi": "https://doi.org/10.1080/01691864.2021.1959396",
+    "citacao": "SAKAYORI, G.; ISHIGAMI, G.. Energy-aware trajectory planning for planetary rovers. Advanced Robotics, vol. 35, p. 1302–1316, 2021. DOI: https://doi.org/10.1080/01691864.2021.1959396.",
+    "status": "pendente",
+    "encontrado_em": "2026-12-07"
+  },
+  {
+    "plat": "TerraME",
+    "tipo": "Artigo em periódico",
+    "ano": 2026,
+    "titulo": "Lateral Stability of Wheeled Tractor with Attitude Adjustment Method in Different Steering Modes",
+    "autores": "Hui Jiang, Yulin Li, Xiaoyu Yu, Wen Zeng, Guoyan Xu, Feng Gao",
+    "veiculo": "Agriculture, vol. 16, p. 1939",
+    "link": "https://doi.org/10.3390/agriculture16181939",
+    "doi": "https://doi.org/10.3390/agriculture16181939",
+    "citacao": "JIANG, H. et al.. Lateral Stability of Wheeled Tractor with Attitude Adjustment Method in Different Steering Modes. Agriculture, vol. 16, p. 1939, 2026. DOI: https://doi.org/10.3390/agriculture16181939.",
+    "status": "pendente",
+    "encontrado_em": "2026-12-07"
   }
 ]
