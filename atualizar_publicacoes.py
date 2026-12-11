@@ -125,7 +125,7 @@ def resolver_autor():
 
 
 def ids_autores(w):
-    return {(a.get("author") or {}).get("id", "").rsplit("/", 1)[-1] for a in w.get("authorships", [])}
+    return {((a.get("author") or {}).get("id") or "").rsplit("/", 1)[-1] for a in w.get("authorships", [])}
 
 
 def resumo(w):
