@@ -13,8 +13,13 @@ Como reduzimos os falsos positivos:
   5. Tipos irrelevantes (errata, parecer, etc.), anos antigos e títulos em EXCLUIR_TITULO
      são descartados.
 
+Os trabalhos que o robô já tinha trazido (inclusive aprovados) são reavaliados a cada execução:
+se não citam um artigo de referência nem têm o termo exato no título/resumo, viram "rejeitado".
+Para manter um deles mesmo assim, coloque "manual": true no item. Itens adicionados à mão
+(sem o campo "encontrado_em") nunca são alterados.
+
 Curadoria (campo "status" no JSON):  pendente -> aprovado | rejeitado
-Rejeitados nunca voltam. O arquivo pendentes.md lista o que falta revisar.
+Rejeitados por você nunca voltam. O arquivo pendentes.md lista o que falta revisar.
 """
 import json
 import os
@@ -52,6 +57,7 @@ MAX_PAGINAS = 5                # 5 x 100 = até 500 resultados por busca
 # =========================================================================
 
 ORDEM = {"alta": 2, "baixa": 1}
+MOTIVO_AUTO = "reprovado na verificação automática"
 TIPOS = {
     "article": "Artigo em periódico",
     "book-chapter": "Capítulo de livro",
@@ -85,10 +91,10 @@ def get_json(url, tentativas=3):
             time.sleep(3 * (i + 1))
 
 
-def paginar(params, rotulo):
+def paginar(params, rotulo, max_paginas=MAX_PAGINAS):
     """Percorre as páginas de resultados (paginação por cursor)."""
     cursor = "*"
-    for pagina in range(1, MAX_PAGINAS + 1):
+    for pagina in range(1, max_paginas + 1):
         if not cursor:
             break
         qs = urllib.parse.urlencode({**params, "per-page": 100, "cursor": cursor, "api_key": CHAVE})
@@ -203,19 +209,48 @@ def montar(w, plat):
     }
 
 
+def reavaliar(lista, cands):
+    """Reprova o que o robô trouxe antes e não passa nas regras atuais."""
+    titulos = {norm(c["titulo"]) for c in cands.values()}
+    dois = {chave_doi(c["doi"]) for c in cands.values() if c["doi"]}
+    reprovados = restaurados = 0
+    for t in lista:
+        if t.get("manual") or "encontrado_em" not in t:
+            continue
+        ok = norm(t.get("titulo")) in titulos or chave_doi(t.get("doi")) in dois
+        if not ok and t.get("status") in ("aprovado", "pendente"):
+            t["status"], t["motivo"] = "rejeitado", MOTIVO_AUTO
+            reprovados += 1
+        elif ok and t.get("motivo") == MOTIVO_AUTO:
+            t["status"], t["motivo"] = "pendente", "voltou a passar nas regras"
+            restaurados += 1
+    return reprovados, restaurados
+
+
 def escrever_revisao(lista):
     pend = [t for t in lista if t.get("status") == "pendente"]
     pend.sort(key=lambda t: (-ORDEM.get(t.get("confianca", "baixa"), 1), -(t.get("ano") or 0)))
+    auto = [t for t in lista if t.get("status") == "rejeitado" and t.get("motivo") == MOTIVO_AUTO]
+    auto.sort(key=lambda t: -(t.get("ano") or 0))
     linhas = [
         f"# Pendentes de revisão ({len(pend)})", "",
-        'Edite o campo `status` em `publicacoes.json`: `"aprovado"` ou `"rejeitado"`. '
-        "Os de confiança **alta** vêm primeiro.", "",
+        'Edite o campo `status` em `publicacoes.json`: `"aprovado"` ou `"rejeitado"`.', "",
     ]
-    for t in pend:
-        linhas.append(
-            f"- **[{t.get('confianca', '?')}]** {t.get('ano')} · {t['plat']} · {t.get('secao', '?')} · "
+    secoes = (("citacao", "Citações e usos"), ("proprio", "Trabalhos sobre as plataformas"))
+    for sec, nome in secoes:
+        itens = [t for t in pend if t.get("secao") == sec]
+        linhas += [f"## {nome} ({len(itens)})", ""]
+        linhas += [
+            f"- **[{t.get('confianca', '?')}]** {t.get('ano')} · {t['plat']} · "
             f"[{t['titulo']}]({t.get('link', '')}) — {t.get('motivo', '')}"
-        )
+            for t in itens
+        ]
+        linhas.append("")
+    linhas += [
+        f"## Reprovados automaticamente ({len(auto)})", "",
+        'Se algum for válido, mude para `"aprovado"` e adicione `"manual": true` no item.', "",
+    ]
+    linhas += [f"- {t.get('ano')} · [{t['titulo']}]({t.get('link', '')})" for t in auto]
     REVISAO.write_text("\n".join(linhas) + "\n", encoding="utf-8")
 
 
@@ -254,7 +289,14 @@ def main():
                     conf, motivo = classificar_texto(w, plat)
                     if conf == "alta":
                         registrar(w, plat, conf, motivo)
-        # 3) busca por texto, com checagem do termo exato
+        # 3) todos os que têm o termo no título ou no resumo (sem o corte das 500 mais relevantes)
+        print(f"Buscando '{termo}' no título e resumo...", flush=True)
+        for w in paginar({"filter": f"title_and_abstract.search:{termo}"}, "título/resumo", 50):
+            if aceitar(w):
+                conf, motivo = classificar_texto(w, plat)
+                if conf == "alta":
+                    registrar(w, plat, conf, motivo)
+        # 4) busca por texto, com checagem do termo exato
         print(f"Buscando '{termo}' no texto...", flush=True)
         for w in paginar({"search": termo}, termo):
             if not aceitar(w):
@@ -295,6 +337,13 @@ def main():
         if t.get("status") == "pendente" and "confianca" not in t and id(t) not in reconfirmados:
             t["confianca"] = "baixa"
             t["motivo"] = "não confirmado no título/resumo nem por citação"
+
+    for t in lista:
+        if t.get("status") == "reprovado":
+            t["status"] = "rejeitado"
+    # trava de segurança: busca vazia (falha da API) não pode reprovar a lista inteira
+    reprovados, restaurados = reavaliar(lista, cands) if cands else (0, 0)
+    print(f"{reprovados} reprovado(s) na reavaliação; {restaurados} restaurado(s)")
 
     lista.extend(novos)
     ARQ.write_text(json.dumps(lista, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
