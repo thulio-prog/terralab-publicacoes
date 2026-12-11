@@ -24,5 +24,8 @@ jobs:
         run: |
           git config user.name "terralab-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add publicacoes.json
-          git diff --cached --quiet || git commit -m "Novos candidatos a publicação" && git push
+          git add publicacoes.json pendentes.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualização automática das publicações"
+            git push
+          fi
